@@ -13,8 +13,6 @@ jobs:
 
       - name: Find the project
         run: |
-          echo "Files in your repository:"
-          find . -type f -not -path './.git/*'
           find . -name '*.zip' -not -path './.git/*' -print0 | while IFS= read -r -d '' z; do
             unzip -oq "$z" -d unzipped
           done
@@ -25,17 +23,17 @@ jobs:
           fi
           echo "PROJECT=$(dirname "$file")" >> "$GITHUB_ENV"
 
-      - name: Set up Java 21
+      - name: Set up Java 25
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 21
+          java-version: 25
 
       - name: Build the mod
         run: |
           cd "$PROJECT"
           chmod +x gradlew
-          ./gradlew build --stacktrace
+          ./gradlew build
 
       - name: Upload the jar
         uses: actions/upload-artifact@v4
